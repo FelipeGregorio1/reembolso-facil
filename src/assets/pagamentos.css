@@ -1,0 +1,211 @@
+/* ============================================================
+   PAGAMENTOS — RESUMO MINI
+   ============================================================ */
+.payment-mini-summary {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+/* ============================================================
+   HIGHLIGHT CARDS
+   ============================================================ */
+.payment-highlight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.payment-highlight-card {
+  background: #fff;
+  border: 1px solid #eceff3;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.payment-highlight-label { font-size: 14px; color: #374151; margin-bottom: 12px; }
+.payment-highlight-value { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+.payment-highlight-sub   { font-size: 13px; color: #6b7280; }
+
+.green-text  { color: #16a34a; }
+.orange-text { color: #d18a00; }
+
+/* ============================================================
+   BOTÃO EXPORTAR
+   ============================================================ */
+.export-btn {
+  border: none;
+  background: #020617;
+  color: #fff;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.export-btn:hover { opacity: 0.9; }
+
+/* ============================================================
+   FILTROS
+   ============================================================ */
+.payment-filters-box {
+  background: #fff;
+  border: 1px solid #eceff3;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.payment-filters-box h3 { font-size: 15px; font-weight: 600; margin-bottom: 14px; color: #111827; }
+
+.payment-filters {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 14px;
+  align-items: center;
+}
+
+.search-box {
+  height: 42px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+}
+
+.search-box span { color: #9ca3af; flex-shrink: 0; }
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  background: transparent;
+}
+
+.search-grow { width: 100%; }
+
+.payment-select {
+  height: 42px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 0 12px;
+  outline: none;
+  color: #374151;
+  cursor: pointer;
+}
+
+/* ============================================================
+   TABELA
+   ============================================================ */
+.payment-table-wrapper {
+  background: #fff;
+  border: 1px solid #eceff3;
+  border-radius: 14px;
+  overflow-x: auto;
+}
+
+.payment-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.payment-table thead th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+  background: #fafafa;
+  padding: 14px 12px;
+  border-bottom: 1px solid #eceff3;
+  white-space: nowrap;
+}
+
+.payment-table tbody td {
+  padding: 14px 12px;
+  font-size: 13px;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.payment-table tbody tr:last-child td { border-bottom: none; }
+
+.td-money { color: #16a34a !important; font-weight: 700; }
+
+.table-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.table-status.paid       { background: #dcfce7; color: #16a34a; }
+.table-status.processing { background: #dbeafe; color: #2563eb; }
+.table-status.waiting    { background: #fef3c7; color: #b45309; }
+
+.table-finished { font-size: 12px; color: #6b7280; }
+
+.table-action-btn {
+  border: none;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.table-action-btn.confirm { background: #16a34a; color: #fff; }
+.table-action-btn.neutral { background: #f3f4f6; color: #374151; }
+.table-action-btn:hover   { opacity: 0.85; }
+
+/* ============================================================
+   RESPONSIVIDADE — pagamentos
+   ============================================================ */
+
+/* Tablet 768–1024px */
+@media (max-width: 1024px) {
+  .payment-mini-summary { grid-template-columns: repeat(3, 1fr); }
+  .payment-filters      { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* Tablet pequeno até 768px */
+@media (max-width: 768px) {
+  .page-header-inline     { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .page-header-inline .export-btn { width: 100%; }
+  .payment-mini-summary   { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .payment-highlight-grid { grid-template-columns: 1fr; gap: 12px; }
+  .payment-highlight-card { padding: 16px; }
+  .payment-highlight-value { font-size: 22px; }
+  .payment-filters-box    { padding: 14px; }
+}
+
+/* Celular até 600px */
+@media (max-width: 600px) {
+  .payment-mini-summary   { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .payment-highlight-value { font-size: 20px; }
+  .payment-highlight-label { font-size: 13px; }
+  .payment-filters-box h3 { font-size: 14px; }
+  /* Tabela vira scroll horizontal */
+  .payment-table-wrapper  { border-radius: 10px; }
+  .payment-table          { min-width: 640px; }
+  .payment-table thead th { font-size: 11px; padding: 12px 10px; }
+  .payment-table tbody td { font-size: 12px; padding: 12px 10px; }
+  .table-action-btn       { height: 30px; padding: 0 10px; font-size: 11px; }
+  .export-btn             { width: 100%; text-align: center; }
+}

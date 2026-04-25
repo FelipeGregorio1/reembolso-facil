@@ -1,0 +1,171 @@
+/* ============================================================
+   SOLICITAÇÕES
+   ============================================================ */
+.sol-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sol-page-header h1 { font-size: 28px; font-weight: 700; }
+.sol-page-header p  { color: #6b7280; font-size: 14px; margin-top: 2px; }
+
+/* Cards de resumo */
+.sol-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.sol-card {
+  background: #fff;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid #eceff3;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.sol-card p  { font-size: 13px; color: #6b7280; margin-bottom: 6px; }
+.sol-card h2 { font-size: 26px; font-weight: 700; }
+
+.green-color { color: #16a34a; }
+
+/* Filtros */
+.filtros {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filtros input,
+.filtros select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  outline: none;
+  flex: 1;
+  min-width: 160px;
+  height: 42px;
+}
+
+.filtros input:focus,
+.filtros select:focus { border-color: #93c5fd; }
+
+/* Lista de solicitações */
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.solicitacao {
+  background: #fff;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #eceff3;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.sol-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  gap: 10px;
+}
+
+.sol-header strong { font-size: 14px; }
+
+.sol-info {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+  color: #4b5563;
+}
+
+.valor { color: #16a34a; font-weight: 700; }
+
+.sol-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #6b7280;
+  flex-wrap: wrap;
+}
+
+.sol-footer-actions { display: flex; gap: 8px; }
+
+.sol-btn {
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #374151;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sol-btn:hover { background: #f3f4f6; }
+.sol-btn.danger { color: #ef4444; border-color: #fecaca; }
+.sol-btn.danger:hover { background: #fff1f2; }
+
+/* Status badges */
+.status {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.aprovado  { background: #dcfce7; color: #16a34a; }
+.pendente  { background: #fef3c7; color: #b45309; }
+.rejeitado { background: #fee2e2; color: #dc2626; }
+.pago      { background: #dbeafe; color: #1d4ed8; }
+
+/* ============================================================
+   RESPONSIVIDADE — solicitações
+   ============================================================ */
+
+/* Tablet 768–1024px */
+@media (max-width: 1024px) {
+  .sol-cards { grid-template-columns: repeat(2, 1fr); }
+  .sol-page-header h1 { font-size: 24px; }
+}
+
+/* Tablet pequeno até 768px */
+@media (max-width: 768px) {
+  .sol-page-header { flex-direction: column; align-items: flex-start; }
+  .sol-page-header .primary-btn { width: 100%; text-align: center; }
+  .sol-cards { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .sol-card h2 { font-size: 22px; }
+  .filtros { flex-direction: column; }
+  .filtros input,
+  .filtros select { min-width: unset; width: 100%; }
+}
+
+/* Celular até 600px */
+@media (max-width: 600px) {
+  .sol-page-header h1 { font-size: 20px; }
+  .sol-cards  { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sol-card   { padding: 14px; }
+  .sol-card h2 { font-size: 19px; }
+  .sol-card p  { font-size: 12px; }
+  .solicitacao { padding: 14px; }
+  .sol-header  { flex-wrap: wrap; gap: 6px; }
+  .sol-info    { gap: 8px; font-size: 12px; }
+  .sol-footer  { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .sol-footer-actions { width: 100%; }
+  .sol-btn    { flex: 1; text-align: center; }
+}
